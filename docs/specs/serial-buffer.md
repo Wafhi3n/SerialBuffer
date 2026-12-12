@@ -1090,6 +1090,8 @@ Q1 à Q10 sont tranchées (D8 à D19) et D20, D21 ajoutées, toutes le 2026-10-0
 
 ## Renvois
 
+- `pallypower.md` (2026-12-12) : chez un paladin qui a PallyPower Forever, ses affectations décident
+  la bénédiction de chaque ligne (P1) ; ce qu'il laisse vide suit D22 / D34 / D35 (P2).
 - Skill `wow-addon-dev:wow-forever-api`, références `taint-and-protected-frames` (bouton sécurisé,
   combat), `secret-values-and-lockdowns` (lecture d'aura qui lève une erreur, verrou d'instance),
   `missing-apis-and-guards` (`CastSpellByName` protégé).

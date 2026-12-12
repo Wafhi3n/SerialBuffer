@@ -147,6 +147,8 @@ local T = {
     ["Réduire le tableau à sa barre de titre"] = "Collapse the panel to its title bar",
     ["Déplier le tableau"] = "Expand the panel",
     ["Réduit, la touche « buff suivant » buffe toujours le premier de la liste."] = "Collapsed, the “Next buff” key still buffs the top of the list.",
+    -- pallypower.md : un paladin que PallyPower règle (2026-12-12)
+    ["PallyPower est chargé : tes bénédictions suivent ses affectations (par classe, ou par joueur). La grille ci-dessous ne sert qu'aux classes qu'il laisse vides, et personne ne règle ta ligne Groupe / raid à ta place."] = "PallyPower is loaded: your blessings follow its assignments (per class, or per player). The grid below only covers the classes it leaves empty, and nobody else sets your Group / raid row.",
 }
 if locale ~= "enUS" and locale ~= "enGB" then NS.LocaleEN = T; return end
 for k, v in pairs(T) do NS.L[k] = v end

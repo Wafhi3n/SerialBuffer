@@ -240,11 +240,12 @@ end
 
 -- Une ligne pour ce joueur, ou nil (plus "unread" si son nom ou une de ses auras est illisible).
 -- wantedFor(classe, membre du groupe) → buffs voulus, dans l'ordre (D35 : le groupe a sa ligne à lui).
+-- Le nom complet suit en 3e : la surcharge par joueur de PallyPower (pallypower.md, P1).
 function Q:Eligible(snap, wantedFor, probe, opts)
     opts = opts or {}
     local ok, why = admissible(snap, opts)
     if not ok then return nil, why end
-    local buff, info, rk = nextMissing(snap, wantedFor(snap.class, snap.group), probe, opts)
+    local buff, info, rk = nextMissing(snap, wantedFor(snap.class, snap.group, snap.name), probe, opts)
     if not buff then return nil, info end   -- info : "unread", ou rien
     -- D39 : le temps qui reste au buff que la ligne refait (nil s'il est absent), et son heure de fin.
     local left = (type(info) == "number" and info ~= math.huge) and info or nil
