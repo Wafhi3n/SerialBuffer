@@ -1,8 +1,8 @@
 # Serial Buffer : le paladin suit PallyPower
 
-> État : **décisions du user le 2026-12-12 (P1 à P3) ; P4 à P8 proposées par Claude le même jour, À
-> CONFIRMER par le user (P5 et P7 changent ce qu'on voit)** ; codée sur `feat/sb-pallypower` (SB +
-> outillage, même nom), **jamais vue en jeu**. Spec mère : `serial-buffer.md` (D22, D23, D24, D27, D34, D35) ;
+> État : **décisions du user le 2026-12-12 (P1 à P3) ; P4 à P8 proposées par Claude le même jour,
+> P5 et P7 confirmées par le user** ; codée sur `feat/sb-pallypower` (SB + outillage, même nom),
+> au banc sur le live depuis le 2026-12-12, **jamais vue en jeu**. Spec mère : `serial-buffer.md` (D22, D23, D24, D27, D34, D35) ;
 > elle touche aussi `coordination.md` (C4, C5).
 > Demande du user, 2026-12-12 : « le rendre compatible totalement avec PallyPower (il est déjà dl), en
 > gros juste garder la fonctionnalité de base mais pour la partie paladin faire une dépendance pour
@@ -47,12 +47,14 @@ Pallyblaze et Laxativum fusionné (`PallyPower_Camelot.toc`, Interface 16001).
   `isForever`, sans `isWrath` (autres index), `GetSpellID` et `ClassToID`. Sinon, ou si
   `GetSpellID` lève une erreur, comportement d'aujourd'hui. La détection se fait une fois, au
   démarrage.
-P4 à P8 : proposées par Claude le 2026-12-12 pour tenir P1 à P3, **à confirmer par le user**.
+P4 à P8 : proposées par Claude le 2026-12-12 pour tenir P1 à P3. **P5 et P7**, les deux qui changent
+ce qu'on voit, **confirmées par le user le même jour** (« oui vas y »). P4 et P8 lui ont été décrites dans
+le même compte rendu, sans objection ; P6 (l'annonce) ne lui a pas été présentée à part.
 
 - **P4 (proposée, découle de P1) : PallyPower actif, personne ne règle ta ligne « Groupe / raid ».** Tu annonces
   « personne » (comme un mage, D43), un réglage reçu est refusé, et la page d'options n'a plus les
   trois cases « Qui peut régler… ». C'est PallyPower qui répartit.
-- **P5 (proposée, à confirmer) : la liste du paladin.**
+- **P5 (confirmée par le user, 2026-12-12) : la liste du paladin.**
   - Dans le groupe : la bénédiction de PallyPower **seule**. PallyPower a réparti entre les paladins :
     un repli sur la colonne marcherait sur l'affectation d'un autre. La répartition C4 (ce que les
     plus anciens Serial Buffer ont pris) ne la filtre pas. **Conséquence visible** : un membre du
@@ -66,7 +68,7 @@ P4 à P8 : proposées par Claude le 2026-12-12 pour tenir P1 à P3, **à confirm
   que tu prends, et C4 le fait passer à la suite s'il est plus récent. Une affectation changée dans
   PallyPower (sa fenêtre, ou son réseau) relance ton annonce : crochet sur `PallyPower:UpdateLayout`
   (`hooksecurefunc`, après coup, sans rien changer chez lui).
-- **P7 (limite proposée, à confirmer) : un paladin Serial Buffer seul, plus ANCIEN que toi dans le groupe, ne
+- **P7 (limite confirmée par le user, 2026-12-12) : un paladin Serial Buffer seul, plus ANCIEN que toi dans le groupe, ne
   plie pas.** Il garde sa bénédiction (C4), et toi celle de PallyPower : si ce sont les mêmes, D27
   tranche après coup. Le remède est hors de Serial Buffer : qu'il installe PallyPower.
 - **P8 (proposée) : une phrase en tête de la page d'options** du paladin que PallyPower règle dit d'où
