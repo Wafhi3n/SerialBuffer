@@ -1,7 +1,8 @@
 # Serial Buffer : le paladin suit PallyPower
 
-> État : **décisions du user le 2026-12-12 (P1 à P3), codée sur `feat/sb-pallypower`** (SB + outillage,
-> même nom), **jamais vue en jeu**. Spec mère : `serial-buffer.md` (D22, D23, D24, D27, D34, D35) ;
+> État : **décisions du user le 2026-12-12 (P1 à P3) ; P4 à P8 proposées par Claude le même jour, À
+> CONFIRMER par le user (P5 et P7 changent ce qu'on voit)** ; codée sur `feat/sb-pallypower` (SB +
+> outillage, même nom), **jamais vue en jeu**. Spec mère : `serial-buffer.md` (D22, D23, D24, D27, D34, D35) ;
 > elle touche aussi `coordination.md` (C4, C5).
 > Demande du user, 2026-12-12 : « le rendre compatible totalement avec PallyPower (il est déjà dl), en
 > gros juste garder la fonctionnalité de base mais pour la partie paladin faire une dépendance pour
@@ -46,25 +47,29 @@ Pallyblaze et Laxativum fusionné (`PallyPower_Camelot.toc`, Interface 16001).
   `isForever`, sans `isWrath` (autres index), `GetSpellID` et `ClassToID`. Sinon, ou si
   `GetSpellID` lève une erreur, comportement d'aujourd'hui. La détection se fait une fois, au
   démarrage.
-- **P4 (dérivé de P1) : PallyPower actif, personne ne règle ta ligne « Groupe / raid ».** Tu annonces
+P4 à P8 : proposées par Claude le 2026-12-12 pour tenir P1 à P3, **à confirmer par le user**.
+
+- **P4 (proposée, découle de P1) : PallyPower actif, personne ne règle ta ligne « Groupe / raid ».** Tu annonces
   « personne » (comme un mage, D43), un réglage reçu est refusé, et la page d'options n'a plus les
   trois cases « Qui peut régler… ». C'est PallyPower qui répartit.
-- **P5 (dérivé de P1/P2) : la liste du paladin.**
+- **P5 (proposée, à confirmer) : la liste du paladin.**
   - Dans le groupe : la bénédiction de PallyPower **seule**. PallyPower a réparti entre les paladins :
     un repli sur la colonne marcherait sur l'affectation d'un autre. La répartition C4 (ce que les
-    plus anciens Serial Buffer ont pris) ne la filtre pas.
+    plus anciens Serial Buffer ont pris) ne la filtre pas. **Conséquence visible** : un membre du
+    groupe à qui ta bénédiction ne peut pas aller (refusée à tous les rangs, ou déjà posée par un
+    autre paladin) n'a PAS de ligne, sans repli sur la grille.
   - Autour de toi : la bénédiction de PallyPower, puis la colonne de la grille en repli, pour D24
     (trop bas, refusée) et D27 (celle d'un autre paladin, bien partie).
   - Rien d'affecté pour cette classe (P2) : la liste de Serial Buffer telle quelle, C4 compris.
-- **P6 (dérivé) : l'annonce au groupe porte les affectations de classe de PallyPower** (sans nom : la
+- **P6 (proposée) : l'annonce au groupe porte les affectations de classe de PallyPower** (sans nom : la
   surcharge par joueur ne circule pas). Un paladin du groupe qui n'a que Serial Buffer voit donc ce
   que tu prends, et C4 le fait passer à la suite s'il est plus récent. Une affectation changée dans
   PallyPower (sa fenêtre, ou son réseau) relance ton annonce : crochet sur `PallyPower:UpdateLayout`
   (`hooksecurefunc`, après coup, sans rien changer chez lui).
-- **P7 (limite acceptée) : un paladin Serial Buffer seul, plus ANCIEN que toi dans le groupe, ne
+- **P7 (limite proposée, à confirmer) : un paladin Serial Buffer seul, plus ANCIEN que toi dans le groupe, ne
   plie pas.** Il garde sa bénédiction (C4), et toi celle de PallyPower : si ce sont les mêmes, D27
   tranche après coup. Le remède est hors de Serial Buffer : qu'il installe PallyPower.
-- **P8 (dérivé) : une phrase en tête de la page d'options** du paladin que PallyPower règle dit d'où
+- **P8 (proposée) : une phrase en tête de la page d'options** du paladin que PallyPower règle dit d'où
   viennent ses bénédictions, et que la grille ne sert qu'aux classes qu'il laisse vides.
 
 ## Ce qu'on NE fait PAS
@@ -92,8 +97,12 @@ Pallyblaze et Laxativum fusionné (`PallyPower_Camelot.toc`, Interface 16001).
   propose pas, et le pont non plus, faute d'être appris sous ce nom), 7 Sacrifice, 8 Corne.
 - `C_AddOns.IsAddOnLoaded` et `hooksecurefunc` : présents dans l'UI de Forever 1.60.1.71091 (clone
   Gethe, `AddOnsDocumentation.lua`, `AddonList.lua`).
-- **PallyPower n'est installé que sur le live** (`_forever_`), pas sur le PTR du banc
-  (`_classic_beta_`) : une séance demande de le copier là, ou un banc sur le live.
+- **PallyPower n'est installé que sur le live** (`_forever_`), pas sur le PTR (`_classic_beta_`). Le
+  PTR est en panne depuis le 2026-12-02 et le banc tourne sur le live (décision du user du
+  2026-12-04) : la séance se fait par `.\deploy.ps1 -Banc feat/sb-pallypower camelot`, en NOMMANT
+  `camelot` (sans cible, le banc part vers le PTR, où les critères 9 à 13 ne verraient que le chemin
+  sans PallyPower). Relevé marqué « Forever », un seul perso : les critères de groupe (11) attendent
+  un autre joueur.
 
 ## Critères d'acceptation
 
