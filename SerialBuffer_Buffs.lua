@@ -394,7 +394,7 @@ end
 -- non paladin, le choix unique présent vaut « servi », la colonne ne sert que s'il ne peut pas passer.
 -- Coordination, palier 2 (C4) : les bénédictions déjà prises, pour cette classe, par des paladins
 -- plus anciens du groupe (ensemble id → true), ou nil. Branché par SerialBuffer_Comm.lua ; un test
--- le remplace.
+-- le remplace. B.lead, pareil : la bénédiction de PallyPower en tête (SerialBuffer_PallyPower.lua).
 B.taken = nil
 
 -- Tes préférences pour un MEMBRE DU GROUPE de cette classe : le choix unique s'il est rempli et
@@ -419,12 +419,13 @@ function B:GroupPrefs(targetClass, db)
     return ids, single
 end
 
-function B:WantedFor(targetClass, db, inGroup)
+function B:WantedFor(targetClass, db, inGroup, name)
     local c = self.class
     local out = { exclusive = (c == "PALADIN") or nil }
     local ids
     if inGroup then ids, out.single = self:GroupPrefs(targetClass, db)
     else ids = self:Order(c, targetClass, db) end
+    if self.lead then ids = self.lead(ids, targetClass, inGroup, name) end   -- pallypower.md, P1
     for _, id in ipairs(ids) do
         local e = id ~= 0 and self.known and self.known[id]
         if e then out[#out + 1] = e end

@@ -36,7 +36,7 @@ function R:ResolveBuffs()
     if NS.Comm.frame then NS.Comm:Announce() end   -- coordination : ce que tu connais a pu changer
 end
 
-local function wantedFor(class, inGroup) return NS.Buffs:WantedFor(class, NS.db, inGroup) end
+local function wantedFor(class, inGroup, name) return NS.Buffs:WantedFor(class, NS.db, inGroup, name) end
 
 -- En instance, la liste ne lit que toi et ton groupe ou ton raid (D31) : pas de plaques. Dehors aussi
 -- quand la case « Groupe seul » est cochée (D40, état « grouponly »).
@@ -132,6 +132,7 @@ function R:Start()
         return
     end
     self:ResolveBuffs()
+    NS.PallyPower:Start(NS.Buffs.class)   -- pallypower.md : un paladin qui a PallyPower suit ses affectations
     -- Diagnostic de la session (D27 non mesuré) : relu dans les SavedVariables après un /reload.
     -- comm : les messages de la coordination (envoyés, reçus, écartés), des comptes, aucun nom.
     NS.db.diag = { aura = NS.Units.stats, queue = NS.Queue.stats, comm = NS.Comm.stats,

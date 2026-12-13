@@ -98,6 +98,17 @@ function O:FreeNote(panel, y, class)
     return y - 12 - math.ceil(math.max(note:GetStringHeight(), 24))
 end
 
+-- pallypower.md (P8) : un paladin que PallyPower règle lit, en tête de page, d'où viennent ses
+-- bénédictions ; la grille reste, pour les classes que PallyPower laisse vides (P2). Rend le y suivant.
+function O:PallyNote(panel, y)
+    local note = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    note:SetPoint("TOPLEFT", PAD, y)
+    note:SetWidth(600)
+    note:SetJustifyH("LEFT")
+    note:SetText(L["PallyPower est chargé : tes bénédictions suivent ses affectations (par classe, ou par joueur). La grille ci-dessous ne sert qu'aux classes qu'il laisse vides, et personne ne règle ta ligne Groupe / raid à ta place."])
+    return y - 12 - math.ceil(math.max(note:GetStringHeight(), 24))
+end
+
 -- Les cases générales, en bas de la page ; rend le bas de la dernière. Les deux courtes côte à côte,
 -- sur la 3e colonne de WhoRow : la page du paladin dépassait du cadre du jeu d'une ligne (capture
 -- du user, 2026-10-11 : « Groupe seul » coupée par le bord).
@@ -204,8 +215,10 @@ function O:Build(panel)
             self.shortRow = refreshRow(page, y, function(d) NS.Tank:StepShort(d) end); y = y - LINE - 4
         end
     elseif NS.Buffs:HasCatalog(class) then
+        local pally = NS.PallyPower:Active()   -- P4 : PallyPower répartit, personne ne règle ta ligne
+        if pally then y = self:PallyNote(page, y) end
         y = NS.Grid:Build(page, y, class)
-        y = self:WhoRow(page, y)
+        if not pally then y = self:WhoRow(page, y) end
         local note = page:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
         note:SetPoint("TOPLEFT", PAD, y - 6)
         note:SetWidth(600)

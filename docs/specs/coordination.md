@@ -110,7 +110,9 @@ Toutes prises par le user le 2026-10-05, en réponse aux questions Q1 à Q5 du b
   comblent les bénédictions manquantes** (« les paladins en surplus font le remplissage des buffs
   manquants »).
 - **C5 : on reste entre utilisateurs de Serial Buffer** pour le moment : pas de lecture des messages
-  de PallyPower ou d'un autre addon.
+  de PallyPower ou d'un autre addon. *Tient pour le réseau ; depuis le 2026-12-12 (`pallypower.md`),
+  un paladin qui a PallyPower suit ses affectations, lues DANS le client (P1), annonce « personne »
+  (P4) et n'est pas filtré par C4 (P5, P7).*
 - **C6 (2026-10-11, user) : l'ouverture de C2 aux prêtres, mages et druides est REFERMÉE** (spec mère,
   D43). Leurs buffs n'ont pas de restriction : ils n'ont plus de grille ni de choix unique, et
   personne ne règle leur ligne, pas même le chef. Ils annoncent « personne » ; une ligne de mage
