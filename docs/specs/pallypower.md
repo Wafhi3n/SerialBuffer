@@ -145,6 +145,6 @@ En jeu `[humain]`, paladin avec PallyPower Forever (au banc, ou sur le live) :
   le nom dans `Queue:Eligible` et `Run`, `MyWho` dans Comm, la note des options, la ligne du `.toc`,
   les cinq langues, le test.
 - Fait : séance au banc sur le live le 2026-12-13, critères 9 à 13 cochés OK (registre).
-- Reste : CHANGELOG et `CURSEFORGE.md` à la release (nommer PallyPower comme dépendance
-  facultative, `wow-addon-dev:curseforge-copy`). Jamais vus : P5 quand la bénédiction ne passe
+- Fait : fusionnée pour la v0.11.0 (2026-12-13, accord du user), CHANGELOG et `CURSEFORGE.md`
+  nomment PallyPower comme dépendance facultative. Jamais vus : P5 quand la bénédiction ne passe
   pas, P6 face à un paladin Serial Buffer seul, P7, un raid.

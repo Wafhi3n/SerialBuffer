@@ -17,7 +17,8 @@ and drops off the list. Or bind "Next buff" in the game's key bindings and just 
 
 - Mages, priests, druids, warlocks and shamans hand out all their buffs with no setup.
 - Paladins pick a first, second and third blessing per class in the options (Kings, Wisdom, Might
-  by default), and skip what another paladin already cast.
+  by default), and skip what another paladin already cast. With PallyPower Forever loaded
+  (optional), they follow its assignments instead, per class or per player.
 - 10-minute buffs like Thorns stay in your group unless you tick "For everyone".
 - A player too low for your top rank gets the highest rank they can take.
 

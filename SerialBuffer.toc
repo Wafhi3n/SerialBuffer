@@ -2,7 +2,7 @@
 ## Title: Serial Buffer
 ## Notes: Serial Buffer - /sbuff
 ## Author: Wafhien
-## Version: 0.10.0-beta
+## Version: 0.11.0
 ## SavedVariables: SerialBufferDB
 ## OptionalDeps: PallyPower
 ## IconTexture: Interface\AddOns\SerialBuffer\Textures\icon.tga

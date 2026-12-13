@@ -1,5 +1,20 @@
 # Changelog - Serial Buffer
 
+## v0.11.0 - 2026-12-13
+
+- Serial Buffer now works with PallyPower Forever. On a paladin with PallyPower loaded, each line
+  offers the blessing PallyPower assigns you for that player: the one set for them by name if
+  there is one, otherwise their class's. That goes for your group and for strangers in town
+  alike. Change an assignment in PallyPower and the lines follow within a second, no /reload.
+  Serial Buffer still does the rest: the list, the click, the "Next buff" key, the lower rank for
+  low-level players.
+- Classes PallyPower leaves empty fall back to your Serial Buffer grid. In your group, though, it
+  sticks to PallyPower's pick and won't swap in another blessing, so you never step on another
+  paladin's assignment.
+- With PallyPower on, the options page says so, and the "Who can set your Group / raid row"
+  setting goes away: PallyPower already decides who buffs what.
+- PallyPower is optional. Without it, and on every other class, nothing changes.
+
 ## v0.10.0-beta - 2026-11-13
 
 - Serial Buffer now speaks Korean. This is a first draft, made without a Korean speaker, so it ships
