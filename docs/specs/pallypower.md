@@ -2,8 +2,9 @@
 
 > État : **décisions du user le 2026-12-12 (P1 à P3) ; P4 à P8 proposées par Claude le même jour,
 > P5 et P7 confirmées par le user** ; codée sur `feat/sb-pallypower` (SB + outillage, même nom),
-> au banc sur le live depuis le 2026-12-12, **jamais vue en jeu**. Spec mère : `serial-buffer.md` (D22, D23, D24, D27, D34, D35) ;
-> elle touche aussi `coordination.md` (C4, C5).
+> **vue GO au banc sur le live le 2026-12-13** (critères 9 à 13, registre), pas fusionnée.
+> Spec mère : `serial-buffer.md` (D22, D23, D24, D27, D34, D35) ; elle touche aussi
+> `coordination.md` (C4, C5).
 > Demande du user, 2026-12-12 : « le rendre compatible totalement avec PallyPower (il est déjà dl), en
 > gros juste garder la fonctionnalité de base mais pour la partie paladin faire une dépendance pour
 > PallyPower ».
@@ -143,5 +144,7 @@ En jeu `[humain]`, paladin avec PallyPower Forever (au banc, ou sur le live) :
   `Buffs:WantedFor` (Buffs est à 499 lignes sur 500 : le prochain ajout en sort quelque chose),
   le nom dans `Queue:Eligible` et `Run`, `MyWho` dans Comm, la note des options, la ligne du `.toc`,
   les cinq langues, le test.
-- Reste : séance au banc (critères 9 à 13), CHANGELOG et `CURSEFORGE.md` à la release (nommer
-  PallyPower comme dépendance facultative, `wow-addon-dev:curseforge-copy`).
+- Fait : séance au banc sur le live le 2026-12-13, critères 9 à 13 cochés OK (registre).
+- Reste : CHANGELOG et `CURSEFORGE.md` à la release (nommer PallyPower comme dépendance
+  facultative, `wow-addon-dev:curseforge-copy`). Jamais vus : P5 quand la bénédiction ne passe
+  pas, P6 face à un paladin Serial Buffer seul, P7, un raid.
