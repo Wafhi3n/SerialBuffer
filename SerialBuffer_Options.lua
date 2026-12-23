@@ -117,14 +117,19 @@ function O:GeneralChecks(page, y)
     -- reprend l'état réel à la prochaine ouverture du panneau (O:Refresh au OnShow).
     self.checks[#self.checks + 1] = checkbox(page, PAD, y, L["Afficher le tableau (/sbuff)"],
         function() return NS.db.shown end, function(v) NS.UI:SetVisible(v) end)
-    self.checks[#self.checks + 1] = checkbox(page, PAD + 330, y, L["Montrer les joueurs marqués PvP"],
-        function() return NS.db.showPvP end, function(v) NS.db.showPvP = v end)
+    -- « Estomper » : à côté de « Afficher le tableau », l'autre réglage de ce qui se voit.
+    self.checks[#self.checks + 1] = checkbox(page, PAD + 330, y, L["Estomper s'il n'y a rien à faire"],
+        function() return NS.db.fadeIdle end, function(v) NS.db.fadeIdle = v; NS.UI:Idle() end)
     y = y - LINE
-    -- D40 : la même case que dans l'en-tête du tableau (SerialBuffer_Header.lua).
+    self.checks[#self.checks + 1] = checkbox(page, PAD, y, L["Montrer les joueurs marqués PvP"],
+        function() return NS.db.showPvP end, function(v) NS.db.showPvP = v end)
+    -- D51 : sur la 3e colonne : la page du paladin déborde déjà presque.
+    self:RowsSlider(page, PAD + 330, y)
+    y = y - LINE
+    -- D40 : la même case que dans l'en-tête du tableau (SerialBuffer_Header.lua). En dernier, à côté
+    -- du bas du curseur : si la page dépasse, la case coupée est celle qui a une jumelle.
     self.checks[#self.checks + 1] = checkbox(page, PAD, y, L["Groupe seul : ignorer les joueurs autour de toi"],
         function() return NS.db.groupOnly end, function(v) NS.Header:SetGroupOnly(v) end)
-    -- D51 : sur la 3e colonne, à côté de « Groupe seul » : la page du paladin déborde déjà presque.
-    if self:RowsSlider(page, PAD + 330, y) then return y - 44 end
     return y - 24
 end
 

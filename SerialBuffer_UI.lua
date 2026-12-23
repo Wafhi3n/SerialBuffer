@@ -261,6 +261,38 @@ function UI:Toggle()
     self:SetVisible(not self.panel:IsShown())
 end
 
+-- « Estomper quand il n'y a rien à faire » (db.fadeIdle) : sans personne à buffer, le tableau
+-- s'estompe, et revient sous la souris. Visuel seulement : la file se calcule toujours et la touche
+-- « buff suivant » marche encore. Seul l'alpha du panneau change, ce que le jeu permet en combat.
+local FADE_TIME, WATCH = 0.3, 0.1
+local fader = CreateFrame("Frame")
+
+local function fadeStep(_, elapsed)
+    local p = UI.panel
+    local a, step = p:GetAlpha(), elapsed / FADE_TIME
+    a = p.goal > a and math.min(p.goal, a + step) or math.max(p.goal, a - step)
+    p:SetAlpha(a)
+    if a == p.goal then fader:SetScript("OnUpdate", nil) end
+end
+
+-- Appelé après chaque rendu, par la case des options, et dix fois par seconde tant qu'il n'y a
+-- personne à buffer (pour voir la souris arriver et repartir).
+function UI:Idle()
+    local p = self.panel
+    local idle = NS.db.fadeIdle and self.empty and p:IsShown()
+    if idle and not self.watch then
+        self.watch = C_Timer.NewTicker(WATCH, function() UI:Idle() end)
+    elseif not idle and self.watch then
+        self.watch:Cancel()
+        self.watch = nil
+    end
+    local goal = (idle and not p:IsMouseOver()) and 0 or 1
+    if goal ~= p.goal then
+        p.goal = goal
+        fader:SetScript("OnUpdate", fadeStep)
+    end
+end
+
 -- D53 : réduire ou déplier. Jamais en combat (cela cache des boutons sécurisés et retaille le panneau
 -- protégé) : rend false si refusé. Réduit, la file se calcule toujours : compteur et touche suivent.
 function UI:SetCollapsed(on)
@@ -494,4 +526,6 @@ function UI:Render(rows, info)
     self.panel.msg:SetText(msg or "")
     local msgH = msg and (self.panel.msg:GetStringHeight() + 4) or 0
     self.panel:SetHeight(y + 2 + PAD + msgH)   -- réduit et sans message : FOLDED_H
+    self.empty = #rows == 0   -- personne à buffer : le tableau peut s'estomper
+    self:Idle()
 end

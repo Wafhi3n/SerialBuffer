@@ -147,5 +147,6 @@ local T = {
     ["Réduit, la touche « buff suivant » buffe toujours le premier de la liste."] = "접혀 있어도 \"다음 버프\" 단축키는 목록의 첫 번째 사람에게 버프를 겁니다.", -- en: Collapsed, the "Next buff" key still buffs the top of the list.
     ["PallyPower est chargé : tes bénédictions suivent ses affectations (par classe, ou par joueur). La grille ci-dessous ne sert qu'aux classes qu'il laisse vides, et personne ne règle ta ligne Groupe / raid à ta place."] =
         "PallyPower가 켜져 있습니다: 축복은 PallyPower의 배정(직업별 또는 플레이어별)을 따릅니다. 아래 표는 PallyPower가 비워 둔 직업에만 적용되며, 다른 사람은 내 파티 / 공격대 줄을 설정할 수 없습니다.", -- en: PallyPower is loaded: your blessings follow its assignments (per class, or per player). The grid below only covers the classes it leaves empty, and nobody else sets your Group / raid row.
+    ["Estomper s'il n'y a rien à faire"] = "할 일이 없으면 창 숨기기", -- en: Fade when nothing to do
 }
 for k, v in pairs(T) do NS.L[k] = v end

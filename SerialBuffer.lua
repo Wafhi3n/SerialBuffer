@@ -29,6 +29,7 @@ NS.DEFAULTS = {
     shortAll = {},          -- D47 : buff court coché « à tous » (id -> true) ; absent : toi et ton groupe
     maxRows = 16,           -- D51 : lignes du tableau au plus (1 à 16) ; le reste se compte au pied
     collapsed = false,      -- D53 : le tableau réduit à sa barre de titre (bouton − / +)
+    fadeIdle = false,       -- coché, le tableau s'estompe tant qu'il n'y a personne à buffer
     auraDur = {},           -- D52 : nom de buff -> durée totale lue en clair (s), pour le mode à l'aveugle
 }
 
