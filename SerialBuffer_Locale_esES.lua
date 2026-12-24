@@ -144,5 +144,6 @@ local T = {
     ["Déplier le tableau"] = "Desplegar la tabla",
     ["Réduit, la touche « buff suivant » buffe toujours le premier de la liste."] = "Plegada, la tecla «Siguiente beneficio» sigue lanzando el beneficio al primero de la lista.",
     ["PallyPower est chargé : tes bénédictions suivent ses affectations (par classe, ou par joueur). La grille ci-dessous ne sert qu'aux classes qu'il laisse vides, et personne ne règle ta ligne Groupe / raid à ta place."] = "PallyPower está cargado: tus bendiciones siguen sus asignaciones (por clase o por jugador). La tabla de abajo solo sirve para las clases que deja vacías, y nadie más ajusta tu fila Grupo / banda.",
+    ["Estomper s'il n'y a rien à faire"] = "Desvanecer si no hay nada que hacer",
 }
 for k, v in pairs(T) do NS.L[k] = v end

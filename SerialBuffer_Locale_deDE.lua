@@ -143,5 +143,6 @@ local T = {
     ["Déplier le tableau"] = "Tabelle ausklappen",
     ["Réduit, la touche « buff suivant » buffe toujours le premier de la liste."] = "Eingeklappt bufft die Taste „Nächster Buff“ weiterhin den Ersten der Liste.",
     ["PallyPower est chargé : tes bénédictions suivent ses affectations (par classe, ou par joueur). La grille ci-dessous ne sert qu'aux classes qu'il laisse vides, et personne ne règle ta ligne Groupe / raid à ta place."] = "PallyPower ist geladen: Deine Segen folgen seinen Zuweisungen (pro Klasse oder pro Spieler). Das Raster unten gilt nur für die Klassen, die es leer lässt, und niemand sonst stellt deine Zeile Gruppe / Schlachtzug ein.",
+    ["Estomper s'il n'y a rien à faire"] = "Ausblenden, wenn nichts zu tun ist",
 }
 for k, v in pairs(T) do NS.L[k] = v end
